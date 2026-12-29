@@ -1,20 +1,56 @@
+<p align="center">
+  <img src="screenshots/01-main.png" width="280" alt="Droply file sharing app">
+</p>
+
 # Droply
 
-A no-login Android sharing app concept with a Nothing-inspired AMOLED interface.
+A fast, no-login Android sharing app with an AMOLED-first interface.
 
-## Included
+## Highlights
 
-- Pick one or many files with Android's document picker, then share through the system share sheet (including WhatsApp, Telegram, and other installed targets).
-- Pick photos and videos, share text or links, and accept incoming Android `SEND` / `SEND_MULTIPLE` shares.
-- Browse launchable user-installed apps and share their APK (or split APK bundle) through the system share sheet.
-- Choose a saved display name and emoji avatar; a random anime name and avatar are generated on first launch.
-- Black, red-accented Compose UI with Send, Nearby, and You screens.
-- Nearby discovery while the Nearby screen is open: Droply advertises the chosen name and avatar and discovers other Droply users using Google Nearby Connections. Discovery stops when the user leaves the screen, pauses in the background, and resumes on return if the radar was left on.
+- Share files, photos, videos, text, and links through Android's share sheet
+- Receive incoming `SEND` and `SEND_MULTIPLE` shares
+- Share installed apps and split APK bundles
+- Discover nearby Droply users using Google Nearby Connections
+- Custom display name and emoji avatar
+- Send, Nearby, and Profile workflows in a dark Compose UI
+
+## Tech Stack
+
+- Kotlin
+- Jetpack Compose
+- Android Navigation 3
+- Google Nearby Connections
+- Android Storage and FileProvider APIs
+- Coroutines
+
+## Requirements
+
+- Android 8.0+ (API 26)
+- Android Studio with Android SDK 36
+- JDK 17
+- Nearby permission support on Android 12+
 
 ## Build
 
-Open this folder in Android Studio, or run `gradlew.bat assembleDebug` on Windows. The debug APK is created at `app/build/outputs/apk/debug/app-debug.apk`.
+```bash
+./gradlew assembleDebug
+```
 
-## Current scope
+Windows:
 
-Nearby discovery is connected, but nearby device-to-device file transfer, distance estimation, and live transfer speed/ETA are not implemented yet. Nearby Connections reports devices in radio range but does not provide a trustworthy distance in meters, so Droply shows presence only. Long-distance Droply-to-Droply transfers would need a hosted relay. For now, far sharing is handled by the Android share sheet and apps already on the phone. App sharing sends the app package file; recipients may need an installer, and split apps are shared as a ZIP bundle.
+```powershell
+.\gradlew.bat assembleDebug
+```
+
+## Current Scope
+
+Nearby mode discovers nearby devices but does not yet provide direct peer-to-peer file transfer. File transfer is currently handled through Android's system share sheet and compatible apps.
+
+## License
+
+License not yet specified. Contributions and reuse should be discussed before commercial use.
+
+## Author
+
+**Aaryan**
